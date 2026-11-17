@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+
+# Node
+node_modules/
+dist/
+
+# Environment variables
+.env
+.env.*
+
+# Forecast data
+*.nc
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+# Bolt configuration
+frontend/.bolt/
+
+# pnpm files (using npm instead)
+frontend/pnpm-lock.yaml
+frontend/pnpm-workspace.yaml

@@ -1,0 +1,192 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Leaflet base styles (imported here so the bundler picks them up). */
+
+
+:root {
+  --color-navy: #0b1f3a;
+  --color-navy-light: #122a4a;
+  --color-navy-lighter: #1b3559;
+  --color-slate-border: #1f3a5f;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #0a1929;
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Map container fills its parent; remove default Leaflet background. */
+.leaflet-container {
+  background: #eef2f7;
+  font-family: inherit;
+}
+
+.leaflet-bar {
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.leaflet-bar a {
+  background: #0b1f3a;
+  color: #e2e8f0;
+  border-bottom: 1px solid #1f3a5f;
+  transition: background 0.15s ease;
+}
+
+.leaflet-bar a:hover {
+  background: #1b3559;
+}
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.75) !important;
+  font-size: 10px;
+  color: #475569;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #0b1f3a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.leaflet-popup-tip {
+  background: #0b1f3a;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Custom range slider styling */
+input[type='range'].timeline-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2563eb, #06b6d4);
+  outline: none;
+}
+
+input[type='range'].timeline-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0b1f3a;
+  border: 2px solid #38bdf8;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s ease;
+}
+
+input[type='range'].timeline-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type='range'].timeline-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0b1f3a;
+  border: 2px solid #38bdf8;
+  cursor: pointer;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f3a5f;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2b4a78;
+}
+/* Left sidebar: scrollbar on the left */
+.left-sidebar-scroll {
+  direction: rtl;
+  scrollbar-width: thin;
+}
+
+.left-sidebar-scroll > * {
+  direction: ltr;
+}
+
+/* Fade-in animation for panels */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out;
+}
+
+/* Pulse for live indicator */
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.animate-soft-pulse {
+  animation: softPulse 2s ease-in-out infinite;
+}
+/* Fix Leaflet map tile positioning */
+.leaflet-container .leaflet-pane {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.leaflet-container .leaflet-tile-pane {
+  position: absolute;
+}
+
+.leaflet-container .leaflet-tile-container {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.leaflet-container .leaflet-tile {
+  position: absolute !important;
+  max-width: none !important;
+  max-height: none !important;
+}
