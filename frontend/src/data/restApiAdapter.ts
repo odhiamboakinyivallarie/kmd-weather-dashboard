@@ -7,7 +7,7 @@ import type {
   WeatherParameter,
 } from '@/types/weather';
 
-const API_URL = 'http://127.0.0.1:8000';
+const API_URL = '';
 
 interface CountyWeatherRecord {
   county: string;
@@ -31,7 +31,7 @@ export class RestApiAdapter implements WeatherDataAdapter {
   readonly simulated = false;
 
   async fetch(): Promise<ForecastDataset> {
-    const response = await fetch(`${API_URL}/county-summary`);
+    const response = await fetch('/county-summary');
 
     if (!response.ok) {
       throw new Error(

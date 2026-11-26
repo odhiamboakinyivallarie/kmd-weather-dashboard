@@ -52,9 +52,9 @@ export function AlertsPanel({ alerts, onJumpCounty }: AlertsPanelProps) {
       <div className="flex items-start gap-1.5 rounded-lg border border-amber-600/30 bg-amber-500/5 p-2.5 text-[11px] text-amber-200/90">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         <span>
-          Alerts shown here are simulated for demonstration. They are not
-          official KMD weather warnings. Official wording, severity thresholds,
-          and public alerts must be approved by qualified meteorological staff.
+          Alerts are generated using the weather data available on this
+          dashboard. They are intended for informational purposes and
+          should not be interpreted as official KMD warnings or advisories.
         </span>
       </div>
 
