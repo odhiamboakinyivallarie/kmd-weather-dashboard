@@ -2,7 +2,6 @@
 import {
   X,
   Info,
-  CheckCircle2,
   AlertCircle,
   Map,
   CloudRain,
@@ -48,7 +47,7 @@ const FEATURES = [
     icon: BellRing,
     title: 'Weather alerts',
     description:
-      'View informational weather alerts generated using available dashboard data.',
+      'The dashboard can display alerts when a verified alert data source is connected.',
   },
   {
     icon: RefreshCw,
@@ -120,12 +119,12 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
         </div>
 
         <div className="space-y-7 p-5 sm:p-8">
-
           {/* Overview */}
           <section>
             <h3 className="mb-2 text-sm font-semibold text-white">
               Project overview
             </h3>
+
             <p className="text-sm leading-7 text-slate-400">
               The KMD Weather Dashboard is a weather visualisation
               prototype designed to make geographical weather information
@@ -134,11 +133,12 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
               county-level information through an interactive React
               interface.
             </p>
+
             <p className="mt-2 text-sm leading-7 text-slate-400">
               The project aims to provide a more accessible way of
               exploring weather conditions across Kenya through
               geographical visualisation, data summaries and
-              informational alerts.
+              informational weather data.
             </p>
           </section>
 
@@ -148,6 +148,7 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
               <h3 className="text-sm font-semibold text-white">
                 Dashboard features
               </h3>
+
               <span className="text-[10px] text-slate-500">
                 What you can explore
               </span>
@@ -189,19 +190,21 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
             </div>
 
             <p className="text-xs leading-6 text-slate-400">
-              The dashboard currently retrieves weather forecast data
-              from KMD forecast files shared with the project. The
-              backend processes meteorological grid data, associates
-              available data with geographical areas and generates
-              county-level summaries for the frontend.
+              The dashboard retrieves weather forecast data from KMD
+              forecast files shared with the project. The backend
+              processes meteorological grid data, associates available
+              data with geographical areas and generates county-level
+              summaries for the frontend.
             </p>
 
             <div className="mt-4 flex items-start gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+
               <p className="text-[11px] leading-relaxed text-emerald-200/80">
-                The dashboard uses real forecast data. The availability
-                and freshness of displayed information depend on the
-                forecast files currently supplied to the system.
+                The dashboard uses real forecast data. Forecast issue
+                dates and data freshness are provided by the backend.
+                Always check the displayed issue date before interpreting
+                the forecast.
               </p>
             </div>
           </section>
@@ -217,11 +220,11 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
 
             <ul className="space-y-3">
               {[
-                'Forecast issue times and validity periods are not yet independently verified.',
+                'Forecast information may become outdated if newer KMD files are not supplied.',
                 'The availability of weather parameters such as wind speed and humidity depends on the supplied data.',
                 'Some counties may not have available values in the current dataset.',
                 'Meaningful forecast trends require multiple available forecast time steps.',
-                'Weather alerts are informational and are not official KMD warnings or advisories.',
+                'Weather alerts are not currently retrieved from a verified official alert endpoint.',
               ].map((item) => (
                 <li
                   key={item}

@@ -28,3 +28,5 @@ frontend/.bolt/
 # pnpm files (using npm instead)
 frontend/pnpm-lock.yaml
 frontend/pnpm-workspace.yaml
+frontend/pnpm-lock.yaml
+frontend/pnpm-workspace.yaml

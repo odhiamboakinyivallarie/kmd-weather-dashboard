@@ -176,6 +176,22 @@ const matrix = usePointMatrix(displayDataset);
           Weather data is unavailable right now: {error}. Showing the last
           known state if one exists.
         </div>
+        
+      )}
+            {dataset && status === 'stale' && (
+        <div className="border-b border-amber-600/50 bg-amber-900/30 px-4 py-3 text-center text-sm text-amber-200">
+          <strong>Outdated forecast data:</strong>{' '}
+          This forecast was issued on{' '}
+          {dataset.issuedAt
+            ? new Date(dataset.issuedAt).toLocaleString('en-KE', {
+                dateStyle: 'medium',
+                timeStyle: 'short',
+                timeZone: 'Africa/Nairobi',
+              })
+            : 'an unknown date'}
+          . It is more than 7 days old. Please use caution when interpreting
+          these forecasts.
+        </div>
       )}
       {geoError && (
         <div className="border-b border-amber-700/50 bg-amber-900/20 px-4 py-2 text-center text-sm text-amber-300">
@@ -401,8 +417,10 @@ const matrix = usePointMatrix(displayDataset);
       </main>
 
       <footer className="border-t border-[#1f3a5f] bg-[#0b1f3a] px-4 py-3 text-center text-[11px] text-slate-500">
-       Kenya Weather Explorer — proposed KMD dashboard prototype. Displays weather data processed from a KMD 24-hour forecast file. Data freshness and forecast validity are not yet verified. Not an official KMD product. Boundary data: OpenStreetMap contributors.
-        
+      Kenya Weather Explorer — proposed KMD dashboard prototype.
+Forecast data is processed from KMD NetCDF files. Forecast issue dates
+and freshness warnings are displayed where available. Not an official
+KMD product. Boundary data: OpenStreetMap contributors.
       </footer>
 
       <AboutModal open={aboutOpen} onClose={() => setAboutOpen(false)} />

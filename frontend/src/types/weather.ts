@@ -67,3 +67,4 @@ export interface WeatherDataAdapter {
   fetch(): Promise<ForecastDataset>;
   fetchAlerts(): Promise<WeatherAlert[]>;
 }
+
